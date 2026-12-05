@@ -10,19 +10,19 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "l5q9jOuDNl4",
-      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
+      "title": "فعّل Tap to Pay على Android في مصر! ادفع بموبايلك بدل الفيزا 💳",
       "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     },
     {
       "id": "QQMtbdck3Hk",
-      "title": "I woke up...",
+      "title": "انا صحيت...",
       "published": "2026-11-22T16:00:18.000Z",
       "exact": true
     },
     {
       "id": "cI1UH_yW3PQ",
-      "title": "The Foldable Phones, Excuse My Language...",
+      "title": "التليفونات المَـتـنـيـة لمؤاخذة...",
       "published": "2026-10-03T15:00:05.000Z",
       "exact": true
     }
