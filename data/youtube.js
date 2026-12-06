@@ -3,6 +3,12 @@ window.YT_SNAPSHOT = {
   "avatarUrl": "https://yt3.googleusercontent.com/ZdMQ9wA9wqm1PxNr0vpVjD-RAwMXQGjNefF9Z-bC6Fm6QRolpmr5tOFE7KfxZpqdXQEuStWzwMk=s900-c-k-c0x00ffffff-no-rj",
   "videos": [
     {
+      "id": "eqQf_huMK2A",
+      "title": "AI won’t take your job… You’re the one who forgot you’re human",
+      "published": "2026-12-06T00:51:59.848Z",
+      "exact": false
+    },
+    {
       "id": "gZGbf2n9qJM",
       "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
       "published": "2026-12-04T16:01:24.935Z",
@@ -10,7 +16,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "l5q9jOuDNl4",
-      "title": "فعّل Tap to Pay على Android في مصر! ادفع بموبايلك بدل الفيزا 💳",
+      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
       "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     },
@@ -18,12 +24,6 @@ window.YT_SNAPSHOT = {
       "id": "QQMtbdck3Hk",
       "title": "I woke up...",
       "published": "2026-11-22T16:00:18.000Z",
-      "exact": true
-    },
-    {
-      "id": "cI1UH_yW3PQ",
-      "title": "The Foldable Phones, Excuse My Language...",
-      "published": "2026-10-03T15:00:05.000Z",
       "exact": true
     }
   ]
