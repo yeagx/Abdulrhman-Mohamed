@@ -16,7 +16,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "l5q9jOuDNl4",
-      "title": "فعّل Tap to Pay على Android في مصر! ادفع بموبايلك بدل الفيزا 💳",
+      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
       "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     },
