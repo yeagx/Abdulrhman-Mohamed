@@ -10,7 +10,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "AI won’t take your job… You’re the one who forgot you’re human",
+      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
       "published": "2026-12-06T00:51:59.848Z",
       "exact": false
     },
@@ -22,7 +22,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "l5q9jOuDNl4",
-      "title": "فعّل Tap to Pay على Android في مصر! ادفع بموبايلك بدل الفيزا 💳",
+      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
       "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     }
