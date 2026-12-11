@@ -10,7 +10,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
+      "title": "AI won’t take your job… You’re the one who forgot you’re human",
       "published": "2026-12-06T00:51:59.848Z",
       "exact": false
     },
