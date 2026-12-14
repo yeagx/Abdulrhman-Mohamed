@@ -16,13 +16,13 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
+      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
       "published": "2026-12-04T16:01:24.935Z",
       "exact": false
     },
     {
       "id": "l5q9jOuDNl4",
-      "title": "فعّل Tap to Pay على Android في مصر! ادفع بموبايلك بدل الفيزا 💳",
+      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
       "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     }
