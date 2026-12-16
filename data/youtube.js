@@ -3,6 +3,12 @@ window.YT_SNAPSHOT = {
   "avatarUrl": "https://yt3.googleusercontent.com/ZdMQ9wA9wqm1PxNr0vpVjD-RAwMXQGjNefF9Z-bC6Fm6QRolpmr5tOFE7KfxZpqdXQEuStWzwMk=s900-c-k-c0x00ffffff-no-rj",
   "videos": [
     {
+      "id": "YvGWCDfurP0",
+      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
+      "published": "2026-12-15T16:43:33.813Z",
+      "exact": false
+    },
+    {
       "id": "np4_tiqrY6Q",
       "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
       "published": "2026-12-08T16:50:03.491Z",
@@ -16,14 +22,8 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
+      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
       "published": "2026-12-04T16:01:24.935Z",
-      "exact": false
-    },
-    {
-      "id": "l5q9jOuDNl4",
-      "title": "Activate Tap to Pay on Android in Egypt! Pay with your phone instead of your card 💳",
-      "published": "2026-11-25T17:51:12.177Z",
       "exact": false
     }
   ]
