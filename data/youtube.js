@@ -10,7 +10,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
+      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
       "published": "2026-12-08T16:50:03.491Z",
       "exact": false
     },
@@ -22,7 +22,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
+      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
       "published": "2026-12-04T16:01:24.935Z",
       "exact": false
     }
