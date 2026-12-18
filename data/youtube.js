@@ -10,19 +10,19 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
+      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
       "published": "2026-12-08T16:50:03.491Z",
       "exact": false
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "AI won’t take your job… You’re the one who forgot you’re human",
+      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
       "published": "2026-12-06T00:51:59.848Z",
       "exact": false
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
+      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
       "published": "2026-12-04T16:01:24.935Z",
       "exact": false
     }
