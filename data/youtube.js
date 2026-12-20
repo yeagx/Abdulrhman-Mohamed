@@ -4,25 +4,25 @@ window.YT_SNAPSHOT = {
   "videos": [
     {
       "id": "YvGWCDfurP0",
-      "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
+      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
       "published": "2026-12-15T16:43:33.813Z",
       "exact": false
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
+      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
       "published": "2026-12-08T16:50:03.491Z",
       "exact": false
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
+      "title": "AI won’t take your job… You’re the one who forgot you’re human",
       "published": "2026-12-06T00:51:59.848Z",
       "exact": false
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
+      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
       "published": "2026-12-04T16:01:24.935Z",
       "exact": false
     }
