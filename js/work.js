@@ -8,19 +8,28 @@
 (function () {
   'use strict';
 
-  const { $, $$, esc, ic, copy } = window.SITE;
+  const { $, $$, esc, ic, copy, service: S, ticker } = window.SITE;
+  const AWAY = S.phase === 'away';
+  const SOON = S.phase === 'soon';
 
   /* ---------- hero ---------- */
   function hero() {
     const n = $('#heroNow');
-    if (n) n.textContent = NOW.short;
+    if (n) n.textContent = AWAY ? SERVICE.away.short : NOW.short;
+
+    /* Standby turns the orange chip off. Orange means the live job,
+       and a recruiter who reads "open to work" and then hears nothing
+       for months has been told something untrue. */
+    const status = AWAY ? '<span class="stby">on military service</span>'
+      : SOON ? `<span class="live">open to work</span> · until ${esc(S.fromShort)}`
+      : '<span class="live">open to work</span>';
 
     const tb = $('#titleBlock');
     if (tb) tb.innerHTML = [
       ['role', esc(PROFILE.role)],
       ['base', esc(PROFILE.location)],
       ['degree', `${esc(PROFILE.degree)} · ${esc(PROFILE.gpa)}`],
-      ['status', '<span class="live">open to work</span>']
+      ['status', status]
     ].map(([a, b]) => `<div class="tblock__row"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   }
 
@@ -45,6 +54,16 @@
     const el = $('#heroClk');
     if (!el) return;
 
+    /* The shutdown takes the wall clock over: a countdown before it,
+       time on service during it. Cairo time stops meaning anything
+       once nobody is at the desk to answer in it. */
+    if (S.phase) {
+      const lead = SOON ? 'Shutdown' : 'Away';
+      el.classList.add('is-stby');
+      ticker(() => { el.textContent = `${lead} ${S.readout()}`; });
+      return;
+    }
+
     let f;
     try {
       f = new Intl.DateTimeFormat('en-GB', {
@@ -55,19 +74,7 @@
       return;   /* no timezone data: show nothing rather than a wrong time */
     }
 
-    let timer = null;
-
-    const tick = () => {
-      el.textContent = `CAI ${f.format(new Date())}`;
-      timer = setTimeout(tick, 1000 - (Date.now() % 1000));
-    };
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { clearTimeout(timer); timer = null; }
-      else if (timer === null) tick();
-    });
-
-    tick();
+    ticker(() => { el.textContent = `CAI ${f.format(new Date())}`; });
   }
 
   /* Every value on the board is a real figure, never an invented
@@ -78,14 +85,25 @@
     const el = $('#board');
     if (!el) return;
 
+    /* [when, destination, detail, status, target, state]
+       state: 'live' orange (exactly one, the visitor's), 'done'
+       yellow legend, 'stby' a yellow field — the shutdown. */
+    const back = S.untilLabel ? `Back ${S.untilLabel}` : 'Return date TBC';
+    const nowRow = AWAY
+      ? [S.years, 'Military service', back,                                'standby',   'now', 'stby']
+      : ['Now',   "What I'm doing",   'Open to work',                      'open',      'now', 'done'];
+
     const rows = [
-      ['2022–26', 'About me',         PROFILE.schoolShort,                      'arrived',  'about'],
-      ['Now',     "What I'm doing",   'Open to work',                           'open',     'now'],
-      ['2025–26', "What I've built",  `${WORK.length + (typeof GRAD !== 'undefined' ? GRAD.length : 0)} + ${ALSO.length} builds`, 'arrived',  'work'],
-      ['—',       'What I work with', `${TOOLKIT.length} groups`,               'arrived',  'toolkit'],
-      ['2024–26', 'Training',         `${TRAINING.length} programmes`,          'arrived',  'learning'],
-      ['—',       'Away from work',   'YouTube · Clash',                        'arrived',  'personal'],
-      ['24 hrs',  'Get in touch',     'Cairo · remote',                         'boarding', 'contact']
+      ['2022–26', 'About me',         PROFILE.schoolShort,                 'arrived',   'about',    ''],
+      nowRow,
+      ...(SOON ? [[S.fromShort, 'Military service', back,                 'scheduled', 'now',      'stby']] : []),
+      ['2025–26', "What I've built",  `${WORK.length + (typeof GRAD !== 'undefined' ? GRAD.length : 0)} + ${ALSO.length} builds`, 'arrived', 'work', ''],
+      ['—',       'What I work with', `${TOOLKIT.length} groups`,          'arrived',   'toolkit',  ''],
+      ['2024–26', 'Training',         `${TRAINING.length} programmes`,     'arrived',   'learning', ''],
+      ['—',       'Away from work',   'YouTube · Clash',                   'arrived',   'personal', ''],
+      AWAY
+        ? ['Slow',   'Get in touch',  'Form still open',                  'boarding',  'contact',  'live']
+        : ['24 hrs', 'Get in touch',  'Cairo · remote',                   'boarding',  'contact',  'live']
     ];
 
     /* The board's own route to the other world. It must NOT carry a
@@ -97,8 +115,7 @@
       `<div class="board__hd">
          <span>When</span><span>Destination</span><span>Detail</span><span>Status</span>
        </div>` +
-      rows.map(([when, dest, detail, status, id]) => {
-        const s = status === 'boarding' ? 'live' : status === 'open' ? 'done' : '';
+      rows.map(([when, dest, detail, status, id, s]) => {
         return `
           <a class="brow" href="${to(id)}">
             <span class="brow__t">${esc(when)}</span>
@@ -122,7 +139,8 @@
       ['years', esc(PROFILE.years)],
       ['gpa', esc(PROFILE.gpa)],
       ['languages', esc(PROFILE.languages)],
-      ['open to', '<span class="live">data engineering / analytics roles</span>']
+      ['open to', AWAY ? esc(SERVICE.away.openTo)
+                       : '<span class="live">data engineering / analytics roles</span>']
     ].map(([a, b]) => `<div class="tblock__row"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   }
 
@@ -130,6 +148,42 @@
   function now() {
     const b = $('#nowBlock');
     if (!b) return;
+
+    /* The notice on the door. Standby replaces the open-to-work plate
+       outright rather than stacking a banner over it: the section is
+       "what I'm doing now", and this is what I am doing. */
+    if (AWAY) {
+      const A = SERVICE.away;
+      const p = S.progress();
+      b.classList.add('is-stby');
+      b.innerHTML = `
+        <div class="now__hd">
+          <h3>${esc(A.title)}</h3>
+          <span class="co">${esc(A.status)}</span>
+          <span class="wh">${esc(S.fromLabel)} → ${esc(S.untilLabel || 'return date TBC')}</span>
+        </div>
+        <div class="now__bd">
+          <p>${esc(A.body)}</p>
+          ${p === null ? '' : `
+          <div class="svc">
+            <div class="svc__bar" role="progressbar" aria-label="Service completed"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p * 100)}">
+              <i style="width:${(p * 100).toFixed(1)}%"></i>
+            </div>
+            <span>${Math.round(p * 100)}% served</span>
+          </div>`}
+          <div class="callout"><b>${esc(A.note.h)}</b>${esc(A.note.p)}</div>
+        </div>`;
+      past();
+      return;
+    }
+
+    const notice = SOON ? `
+        <div class="notice">
+          <b>${esc(SERVICE.soon.h)} · ${esc(S.fromLabel)}</b>
+          <p>${esc(SERVICE.soon.p)}</p>
+        </div>` : '';
+
     b.innerHTML = `
       <div class="now__hd">
         <h3>${esc(NOW.title)}</h3>
@@ -137,12 +191,16 @@
         <span class="wh">${esc(NOW.when)} · ${esc(NOW.where)}</span>
       </div>
       <div class="now__bd">
+        ${notice}
         <p>${esc(NOW.body)}</p>
         <div class="now__tools">${NOW.tools.map((t) => `<span class="tg">${esc(t)}</span>`).join('')}</div>
         <div class="callout"><b>${esc(NOW.note.h)}</b>${esc(NOW.note.p)}</div>
       </div>`;
+    past();
+  }
 
-    /* what came before — a quiet ruled strip, not a second panel */
+  /* what came before — a quiet ruled strip, not a second panel */
+  function past() {
     const pv = $('#past');
     if (pv && typeof PAST !== 'undefined' && PAST.length) pv.innerHTML =
       `<div class="past__hd">Before this</div>` +
@@ -459,8 +517,16 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
   }
 
+  /* ---------- the contact intro ----------
+     The form itself is untouched in standby; only the promise above
+     it changes, from "open to roles" to "slow, but answered". */
+  function contactLede() {
+    const el = $('#contactLede');
+    if (el && AWAY) el.textContent = SERVICE.away.contact;
+  }
+
   window.SITE.boot.push(() => {
-    hero(); board(); about(); now(); work(); kit(); learning();
+    hero(); board(); about(); now(); work(); kit(); learning(); contactLede();
     clock();
     parts();          /* after every section: it indexes what is on the page */
     deeplink();

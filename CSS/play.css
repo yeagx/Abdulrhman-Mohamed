@@ -83,6 +83,113 @@
 }
 .door--back svg { flex: 0 0 auto; transform: scaleX(-1); }
 
+/* =============================================================
+   THE PAUSE SCREEN — the arcade's half of the shutdown.
+   A red plate (near-black type, 5.2:1) under the same hazard tape
+   as the doorway it sits behind: gold on ink, the room's colours.
+   ============================================================= */
+.pause {
+  position: relative;
+  max-width: 760px;
+  margin-bottom: var(--s5);
+  padding: calc(14px + var(--s3)) var(--s4) var(--s4);
+  background: var(--field);
+  color: var(--on-field);
+  border: var(--rule) solid var(--ink);
+  box-shadow: var(--drop) var(--drop) 0 var(--signal);
+}
+.pause::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  background: repeating-linear-gradient(45deg, var(--signal) 0 12px, var(--ground) 12px 24px);
+  border-bottom: var(--rule) solid var(--ink);
+}
+
+.pause__hd {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+  font-size: 11px;
+  font-variation-settings: 'wdth' 82, 'wght' 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.pause__big {
+  font-family: var(--display);
+  font-size: clamp(72px, 13vw, 156px);
+  font-weight: 900;
+  line-height: .82;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  margin-bottom: var(--s3);
+}
+
+.pause__sub {
+  max-width: 52ch;
+  font-size: 17px;
+  font-variation-settings: 'wdth' 100, 'wght' 500;
+  margin-bottom: var(--s3);
+}
+
+/* the readout: a lit panel cut into the plate */
+.pause__ro {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s2);
+  padding: 10px var(--s3);
+  background: var(--ground);
+  color: var(--signal);
+  border: var(--rule) solid var(--ink);
+}
+.pause__ro span {
+  font-size: 11px;
+  font-variation-settings: 'wdth' 82, 'wght' 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--arc-ink);
+}
+.pause__ro b {
+  font-family: var(--display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+
+/* "CONTINUE?" with the cursor every arcade cabinet blinks. The one
+   repeating motion on the site, and it is a single square on a
+   hard step — off entirely for anyone who asked for less motion. */
+.pause__cont {
+  margin-top: var(--s3);
+  font-size: 13px;
+  font-variation-settings: 'wdth' 82, 'wght' 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.pause__cont span { font-variation-settings: 'wdth' 82, 'wght' 600; }
+.pause__cont i {
+  display: inline-block;
+  width: .7em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -.15em;
+  background: currentColor;
+  animation: pause-blink 1.1s steps(1) infinite;
+}
+@keyframes pause-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .pause__cont i { animation: none; }
+}
+
+@media (max-width: 520px) {
+  .pause { padding-left: var(--s3); padding-right: var(--s3); }
+  .pause__sub { font-size: 16px; }
+}
+
 .off__hd h1 { margin-bottom: var(--s3); }
 .off__hd h1 em { font-style: normal; display: block; color: var(--field); }
 .off__hd p { color: var(--faint); font-size: 19px; max-width: 52ch; }

@@ -69,10 +69,119 @@
     { id: 'contact',  p: 'work' }
   ];
 
+  /* =========================================================
+     STANDBY
+     The plant's one scheduled shutdown: military service. Worked
+     out once, here, so both rooms read the same phase and the
+     same clock and cannot disagree about whether the plant is down.
+
+       'soon'  before SERVICE.from — the countdown runs
+       'away'  from it until SERVICE.until (if one is set)
+       null    no shutdown: the site as it always was
+
+     Dates are Cairo midnight. Egypt is UTC+2 in winter, which is
+     when the service starts; a summer return date can land an
+     hour off, which nothing on the page is precise enough to show.
+     ?away=soon|1|0 previews a phase. A preview of 'away' before the
+     real date counts from the moment the page opened, so the
+     readout runs instead of sitting at zero.
+     ========================================================= */
+  const service = (function () {
+    const off = { phase: null };
+    if (typeof SERVICE === 'undefined' || !SERVICE.from) return off;
+
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const at = (ymd) => new Date(`${ymd}T00:00:00+02:00`).getTime();
+    const label = (ymd) => {
+      const [y, m, d] = ymd.split('-').map(Number);
+      return `${d} ${MON[m - 1]} ${y}`;
+    };
+
+    const real = at(SERVICE.from);
+    if (isNaN(real)) return off;
+    const until = SERVICE.until ? at(SERVICE.until) : null;
+    const now = Date.now();
+
+    let start = real;
+    let phase = now < real ? 'soon' : (until && now >= until) ? null : 'away';
+    let preview = false;
+
+    const q = new URLSearchParams(location.search).get('away');
+    if (q === '1' || q === 'on') {
+      phase = 'away'; preview = true;
+      if (now < start) start = now;
+    } else if (q === 'soon') {
+      phase = 'soon'; preview = true;
+      if (now >= start) start = now + 21 * 864e5 + 9 * 36e5;
+    } else if (q === '0' || q === 'off') {
+      phase = null; preview = true;
+    }
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const span = (ms) => {
+      const t = Math.max(0, Math.floor(ms / 1000));
+      return `${pad(Math.floor(t / 86400))}D ${pad(Math.floor(t / 3600) % 24)}:` +
+             `${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`;
+    };
+
+    const fy = SERVICE.from.slice(0, 4);
+    const uy = SERVICE.until ? SERVICE.until.slice(2, 4) : '';
+
+    return {
+      phase,
+      preview,
+      start,
+      until,
+      fromLabel:  label(SERVICE.from),                       /* 11 Jan 2027 */
+      fromShort:  label(SERVICE.from).replace(/ \d{4}$/, ''),  /* 11 Jan      */
+      untilLabel: SERVICE.until ? label(SERVICE.until) : '',
+      years:      `${fy}–${uy}`,                               /* 2027– / 2027–28 */
+
+      /* the readout both rooms tick: T− before, T+ during */
+      readout() {
+        const t = Date.now();
+        return phase === 'soon' ? `T−${span(start - t)}` : `T+${span(t - start)}`;
+      },
+
+      /* share of the service done, once a return date exists */
+      progress() {
+        if (!until || until <= start) return null;
+        return Math.min(1, Math.max(0, (Date.now() - start) / (until - start)));
+      },
+
+      /* The moment it actually happens, with someone watching: the
+         countdown has reached zero, so the page reloads into standby
+         rather than sitting on T−00D 00:00:00. Never in a preview. */
+      due() {
+        return phase === 'soon' && !preview && Date.now() >= start;
+      }
+    };
+  })();
+
+  /* A readout that ticks on the second boundary, so it cannot
+     drift, and stops while the tab is hidden rather than repainting
+     into a background nobody is looking at. */
+  function ticker(fn) {
+    let timer = null;
+    const tick = () => {
+      if (service.due && service.due()) { location.reload(); return; }
+      fn();
+      timer = setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { clearTimeout(timer); timer = null; }
+      else if (timer === null) tick();
+    });
+    tick();
+  }
+
   /* ---------- rail decoration ---------- */
   function nav() {
     const rn = $('#railName'); if (rn) rn.textContent = PROFILE.short;
-    const rf = $('#railFoot'); if (rf) rf.textContent = 'open to work';
+    const rf = $('#railFoot'); if (rf) rf.textContent =
+      service.phase === 'away' ? 'on military service'
+      : service.phase === 'soon' ? `open to work · until ${service.fromShort}`
+      : 'open to work';
     const y  = $('#yr');       if (y)  y.textContent = new Date().getFullYear();
   }
 
@@ -232,7 +341,7 @@
     });
   }
 
-  window.SITE = { $, $$, esc, ic, reduced, copy, HERE, NAV, boot: [] };
+  window.SITE = { $, $$, esc, ic, reduced, copy, HERE, NAV, service, ticker, boot: [] };
 
   document.addEventListener('DOMContentLoaded', () => {
     nav();

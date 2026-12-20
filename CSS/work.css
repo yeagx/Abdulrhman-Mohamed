@@ -234,6 +234,97 @@ h1 .two { display: block; color: var(--field); }
 
 .brow__s.stepping { color: var(--signal); }
 
+/* The shutdown: a yellow field, the board's second rank. Loud
+   enough to read in one pass, never orange — orange is the live
+   job, and military service is not a job the visitor can take. */
+.brow__s[data-s="stby"],
+.brow:hover .brow__s[data-s="stby"] {
+  background: var(--signal);
+  color: var(--ink);
+  font-variation-settings: 'wdth' 80, 'wght' 800;
+}
+
+/* =============================================================
+   STANDBY
+   The plant's one scheduled shutdown. Hazard tape was the
+   doorway's alone; it now marks exactly one more thing, and for
+   the same reason — a threshold. The doorway is a threshold in
+   space, the shutdown is one in time. Nothing else gets stripes.
+   ============================================================= */
+
+/* the wall clock, taken over by the countdown: a strip of tape
+   down its leading edge so the readout cannot pass for the time */
+.hero__clk.is-stby {
+  padding-left: 18px;
+  background:
+    repeating-linear-gradient(-45deg, var(--ink) 0 3px, var(--signal) 3px 6px) left / 10px 100% no-repeat,
+    var(--signal);
+}
+
+/* the notice on the door: the "now" plate in standby */
+#nowBlock.is-stby::before {
+  content: '';
+  display: block;
+  height: 14px;
+  background: repeating-linear-gradient(45deg, var(--signal) 0 12px, var(--ink) 12px 24px);
+  border-bottom: var(--rule) solid var(--ink);
+}
+#nowBlock.is-stby .now__hd { background: var(--ink); }
+#nowBlock.is-stby .now__hd h3 { color: var(--signal); }
+#nowBlock.is-stby .now__hd .wh { color: var(--chrome-2); }
+
+/* the warning before it: an ink plate bolted above the prose */
+.notice {
+  position: relative;
+  margin-bottom: var(--s4);
+  padding: calc(14px + var(--s3)) var(--s3) var(--s3);
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--rule) solid var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.notice::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  background: repeating-linear-gradient(45deg, var(--signal) 0 12px, var(--ink) 12px 24px);
+}
+.notice b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--signal);
+  font-size: 11px;
+  font-variation-settings: 'wdth' 82, 'wght' 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+/* service progress, once a return date exists. Whole-percent
+   steps, flat fill, no motion: a gauge, not a loading bar. */
+.svc {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.svc__bar {
+  flex: 1 1 auto;
+  height: 18px;
+  background: var(--paper);
+  border: var(--rule) solid var(--ink);
+}
+.svc__bar i { display: block; height: 100%; background: var(--field); }
+.svc span {
+  font-size: 11px;
+  font-variation-settings: 'wdth' 82, 'wght' 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* =============================================================
    ABOUT — prose on bare concrete, the photograph as a plate,
    the facts as a ruled strip. No container around the reading.
