@@ -4,7 +4,7 @@ window.YT_SNAPSHOT = {
   "videos": [
     {
       "id": "YvGWCDfurP0",
-      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
+      "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
       "published": "2026-12-15T16:43:33.813Z",
       "exact": false
     },
@@ -16,13 +16,13 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "AI won’t take your job… You’re the one who forgot you’re human",
+      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
       "published": "2026-12-06T00:51:59.848Z",
       "exact": false
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
+      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
       "published": "2026-12-04T16:01:24.935Z",
       "exact": false
     }
