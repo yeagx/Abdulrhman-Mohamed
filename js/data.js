@@ -30,6 +30,64 @@ const PROFILE = {
   },
 };
 
+/* ---------- military service ----------
+   The site switches itself over on the day; nothing needs
+   redeploying. Dates are Cairo midnight.
+
+   - Before `from`: the hero clock counts down to it, the board
+     shows the departure, and "now" carries a planned-shutdown notice.
+   - From `from`:   the plant goes to standby. Board, hero, "now",
+     rail and the contact intro all say so; the arcade shows PAUSED.
+   - `until`:       null while the return date is unknown. Set it
+     ('YYYY-MM-DD') once you know it: "back <date>" and a progress
+     bar appear, and the day after it the site returns to normal by
+     itself (then update NOW below for whatever comes next).
+
+   Preview any state from a browser: ?away=soon  ?away=1  ?away=0  */
+const SERVICE = {
+  from:  '2027-01-11',
+  until: null,
+
+  soon: {
+    h: 'Planned shutdown',
+    p: 'On 11 January 2027 I start my military service. Until then nothing changes: I am still ' +
+       'looking for a data engineering role, and the form below still gets an answer within a day.'
+  },
+
+  away: {
+    short:  'On military service',
+    title:  'On military service',
+    status: 'Standby',
+    body:   'Since 11 January 2027 I have been doing my military service, so I cannot start a role or ' +
+            'reply quickly right now. I do not have a return date yet; this page will show one as soon ' +
+            'as I do. Everything else here is still accurate, and the plan for after is the same as ' +
+            'before: a data engineering role in ingestion, warehousing and orchestration.',
+    note: {
+      h: 'If you write to me',
+      p: 'The form still works. Replies will be slow, but every message gets one.'
+    },
+    openTo:  'data engineering / analytics roles, after service',
+    contact: 'I am on military service right now, so replies will be slow, but the form still works and ' +
+             'every message gets an answer.'
+  },
+
+  arcade: {
+    soon: {
+      big: 'Side quest',
+      sub: 'Military service starts on 11 January 2027. Uploads go quiet from then, and the save file ' +
+           'stays right here.',
+      ro:  'Starts in'
+    },
+    away: {
+      big:  'Paused',
+      sub:  'Player one is on a side quest: military service. The channel and the deck are saved ' +
+            'exactly where I left them.',
+      ro:   'Time away',
+      cont: 'Continue?'
+    }
+  }
+};
+
 /* ---------- what I'm doing now ---------- */
 const NOW = {
   title:   'Open to work — data engineering',

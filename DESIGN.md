@@ -117,8 +117,32 @@ element the transition can hold perfectly still. `play.css` overrides exactly on
   the layout goes single-column the crop is dropped entirely (`aspect-ratio: auto`) and the whole
   photograph shows — a wide slot cut out of a portrait shot is worse than a taller image.
 - **Spacing scale**, 6 / 12 / 20 / 32 / 52 / 84px. More space above a heading than below it.
-- **No gradients, no glass, no glow.** One striped surface exists on the whole site: the hazard tape
-  along the top of the doorway, because a threshold is exactly what it marks.
+- **No gradients, no glass, no glow.** Hazard tape is the only striped surface, and it marks exactly
+  two thresholds: the doorway (a threshold in space) and the standby shutdown (a threshold in time,
+  see **Standby** below). Nothing else gets stripes.
+
+## Standby
+
+The plant's one scheduled shutdown: military service from 11 January 2027. It is driven entirely by
+`SERVICE` in `data.js` and resolved once in `core.js` (`SITE.service`), so both rooms read the same
+phase and the same clock. The browser works out the phase from Cairo midnight, so nothing is
+redeployed on the day. `?away=soon|1|0` previews a phase.
+
+| Phase | When | What changes |
+|---|---|---|
+| `soon` | before `from` | hero clock becomes `SHUTDOWN T−21D 09:37:52`; a `scheduled` row joins the board; an ink notice plate with tape sits atop "now"; "open to work · until 11 Jan"; arcade shows SIDE QUEST with a countdown |
+| `away` | from `from` until `until` (if set) | clock becomes `AWAY T+46D 14:22:07`; the board's "now" row flaps to `standby`; the orange chip goes off for a yellow `.stby` one; "now" becomes the notice on the door (tape, ink header); contact intro says replies are slow; arcade shows PAUSED |
+| none | no `SERVICE`, or past `until` | the site as it was |
+
+- **Yellow, never orange.** Standby is a yellow field (`data-s="stby"`, `.stby`). Orange stays the live
+  job, which is still the contact row: the form is untouched and still the primary action.
+- **The countdown lands.** When a `soon` page is open at midnight, the ticker reloads it into standby
+  instead of sitting on `T−00D 00:00:00`. Never in a preview.
+- **`until` is optional.** Unknown, the board reads "Return date TBC" and the readouts count up.
+  Set, "back <date>" appears everywhere and "now" gains a flat progress gauge.
+- **The arcade pauses, it does not close.** The PAUSED plate sits above the panels; the channel and the
+  deck stay live under it. Its `CONTINUE?` cursor is the site's one repeating motion — a single
+  square on `steps(1)`, removed under reduced motion.
 
 ## Type
 

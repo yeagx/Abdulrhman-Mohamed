@@ -256,6 +256,20 @@ button.tg--sel:hover {
   text-transform: uppercase;
 }
 
+/* standby: what replaces .live while the plant is shut down.
+   Yellow, never orange — nothing here is running for the visitor
+   to take. */
+.stby {
+  display: inline-block;
+  padding: 3px 8px;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: 12px;
+  font-variation-settings: 'wdth' 86, 'wght' 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
 .is-ok  { color: var(--ok); font-variation-settings: 'wdth' 88, 'wght' 700; }
 .is-bad { color: var(--fault); font-variation-settings: 'wdth' 88, 'wght' 700; }
 
