@@ -10,7 +10,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
+      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
       "published": "2026-12-08T16:50:03.491Z",
       "exact": false
     },
