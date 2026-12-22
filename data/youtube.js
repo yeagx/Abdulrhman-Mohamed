@@ -4,7 +4,7 @@ window.YT_SNAPSHOT = {
   "videos": [
     {
       "id": "YvGWCDfurP0",
-      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
+      "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
       "published": "2026-12-15T16:43:33.813Z",
       "exact": false
     },
