@@ -5,26 +5,26 @@ window.YT_SNAPSHOT = {
     {
       "id": "YvGWCDfurP0",
       "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
-      "published": "2026-12-15T16:43:33.813Z",
-      "exact": false
+      "published": "2026-12-15T16:00:22.000Z",
+      "exact": true
     },
     {
-      "id": "np4_tiqrY6Q",
-      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
-      "published": "2026-12-08T16:50:03.491Z",
-      "exact": false
+      "id": "OWPPHtl9KIs",
+      "title": "Claude بنى الأبليكيشن في ساعتين… بس التخطيط خد شهر 🤖 #shorts",
+      "published": "2026-12-14T13:00:23.000Z",
+      "exact": true
     },
     {
-      "id": "eqQf_huMK2A",
-      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
-      "published": "2026-12-06T00:51:59.848Z",
-      "exact": false
+      "id": "zCw3I6K-mFM",
+      "title": "تمريني بقى 45 دقيقة بس 💪 #shorts",
+      "published": "2026-12-13T19:00:16.000Z",
+      "exact": true
     },
     {
-      "id": "gZGbf2n9qJM",
-      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
-      "published": "2026-12-04T16:01:24.935Z",
-      "exact": false
+      "id": "ZlsXa3GMDog",
+      "title": "سجّل السِت… والتايمر يشتغل لوحده ⏱️ #shorts",
+      "published": "2026-12-13T13:00:11.000Z",
+      "exact": true
     }
   ]
 };
