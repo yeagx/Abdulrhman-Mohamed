@@ -9,22 +9,22 @@ window.YT_SNAPSHOT = {
       "exact": true
     },
     {
-      "id": "OWPPHtl9KIs",
-      "title": "Claude بنى الأبليكيشن في ساعتين… بس التخطيط خد شهر 🤖 #shorts",
-      "published": "2026-12-14T13:00:23.000Z",
-      "exact": true
+      "id": "np4_tiqrY6Q",
+      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
+      "published": "2026-12-10T06:26:40.879Z",
+      "exact": false
     },
     {
-      "id": "zCw3I6K-mFM",
-      "title": "تمريني بقى 45 دقيقة بس 💪 #shorts",
-      "published": "2026-12-13T19:00:16.000Z",
-      "exact": true
+      "id": "eqQf_huMK2A",
+      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
+      "published": "2026-12-10T06:26:40.879Z",
+      "exact": false
     },
     {
-      "id": "ZlsXa3GMDog",
-      "title": "سجّل السِت… والتايمر يشتغل لوحده ⏱️ #shorts",
-      "published": "2026-12-13T13:00:11.000Z",
-      "exact": true
+      "id": "gZGbf2n9qJM",
+      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
+      "published": "2026-12-10T06:26:40.879Z",
+      "exact": false
     }
   ]
 };
