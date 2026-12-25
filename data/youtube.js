@@ -4,7 +4,7 @@ window.YT_SNAPSHOT = {
   "videos": [
     {
       "id": "YvGWCDfurP0",
-      "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
+      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
       "published": "2026-12-15T16:00:22.000Z",
       "exact": true
     },
@@ -22,7 +22,7 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "gZGbf2n9qJM",
-      "title": "عملت ابليكيشين الجيم المثالي بالنسبالي... مفيش اشتراكات و دوشة",
+      "title": "I Built My Ideal Gym App... No Subscriptions, No Nonsense",
       "published": "2026-12-10T06:26:40.879Z",
       "exact": false
     }
