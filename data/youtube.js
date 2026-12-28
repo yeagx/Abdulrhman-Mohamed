@@ -16,13 +16,13 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
+      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
       "published": "2026-12-10T06:26:40.879Z",
       "exact": false
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "AI won’t take your job… You’re the one who forgot you’re human",
+      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
       "published": "2026-12-10T06:26:40.879Z",
       "exact": false
     }
