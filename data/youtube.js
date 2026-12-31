@@ -10,19 +10,19 @@ window.YT_SNAPSHOT = {
     },
     {
       "id": "YvGWCDfurP0",
-      "title": "لو مشتغلتش صبي... عمرك ما هتكون معلم",
+      "title": "Unless You Start as an Apprentice, You’ll Never Be a Master",
       "published": "2026-12-15T16:00:22.000Z",
       "exact": true
     },
     {
       "id": "np4_tiqrY6Q",
-      "title": "الفرق الحقيقي مبين الData Engineer و الData Analyst و الData Scientist و مهمة كل واحد ببساطة شديدة",
+      "title": "The Real Difference Between Data Engineer, Data Analyst, and Data Scientist, and the Role of Each...",
       "published": "2026-12-10T06:26:40.879Z",
       "exact": false
     },
     {
       "id": "eqQf_huMK2A",
-      "title": "الـ AI مش هياخد شغلك… انت اللي نسيت إنك إنسان",
+      "title": "AI won’t take your job… You’re the one who forgot you’re human",
       "published": "2026-12-10T06:26:40.879Z",
       "exact": false
     }
